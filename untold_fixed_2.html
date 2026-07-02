@@ -1,0 +1,394 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNTOLD</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Birthstone&family=Herr+Von+Muellerhoff&family=Irish+Grover&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, sans-serif;
+            background: #fff;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: rgb(212, 63, 128);
+            font-family: 'Irish Grover', system-ui;
+            font-size: 50px;
+            margin: 0px;
+            background-color: rgb(255, 255, 255)
+        }
+
+        p {
+            color: rgb(212, 63, 128);
+            font-family: 'Irish Grover', system-ui;
+            margin: auto;
+            font-size: 20px;
+            padding: 0 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 32px; }
+            p { font-size: 16px; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: rgb(212, 63, 128);
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'Irish Grover', system-ui;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .search-wrap {
+            margin: 10px auto 0;
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            box-sizing: border-box;
+        }
+
+        .search-wrap input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        .search-wrap:focus-within {
+            border-color: #8c1b50;
+        }
+
+        /* Form: disembunyikan sampai tombol "Submit here!" ditekan */
+        #messageForm {
+            width: 90%;
+            max-width: 400px;
+            margin: 0 auto 60px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #messageForm.active {
+            display: flex;
+            margin-top: 24px;
+        }
+
+        #messageForm input,
+        #messageForm textarea {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+        }
+
+        #messageForm input:focus,
+        #messageForm textarea:focus {
+            border-color: #333;
+        }
+
+        #messageForm textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        #messageForm button {
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #messageForm button:hover {
+            background: #333;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        #backBtn {
+            background: #eee;
+            color: #333;
+        }
+
+        #backBtn:hover {
+            background: #ddd;
+        }
+
+        /* Card grid (masonry style) - responsive */
+        #cardGrid {
+            columns: 4;
+            column-gap: 20px;
+            max-width: 1200px;
+            margin: 30px auto 0;
+        }
+
+        @media (max-width: 900px) {
+            #cardGrid { columns: 2; }
+        }
+
+        @media (max-width: 500px) {
+            #cardGrid { columns: 1; }
+            body { padding: 20px 12px; }
+        }
+
+        .card {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .to-badge {
+            display: inline-block;
+            background: #f4f4f4;
+            color: rgb(201, 51, 111);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 20px;
+            line-height: 1.4;
+            color: #222;
+            text-align: left;
+            padding: 0;
+        }
+
+        .no-result {
+            column-span: all;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(255, 234, 240)">
+
+    <div class="header">
+        <h1>UNTOLD</h1>
+        <a href="#" class="submit-btn" id="openFormBtn">Submit here!</a>
+    </div>
+
+    <div>
+        <p>Welcome to "UNTOLD", Write & Send Your Message To Your 'Someone'!</p>
+    </div>
+
+    <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Find Your Name...">
+        <button id="SearchBtn">Search</button>
+    </div>
+
+    <form id="messageForm">
+        <input type="text" id="toName" placeholder="Whats they're name..?" required>
+        <textarea id="messageText" placeholder="Tell your untold message..." required></textarea>
+        <div class="form-actions">
+            <button type="button" id="backBtn">Back</button>
+            <button type="submit">Send</button>
+        </div>
+    </form>
+
+    <div id="cardGrid"></div>
+
+    <script type="module">
+        // ===== Setup Firebase =====
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+          getFirestore,
+          collection,
+          addDoc,
+          getDocs,
+          query,
+          orderBy
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyAbQykpL4g1VUiUbJr7sBNpEyjm8P6xHSc",
+          authDomain: "untold-14ccc.firebaseapp.com",
+          projectId: "untold-14ccc",
+          storageBucket: "untold-14ccc.firebasestorage.app",
+          messagingSenderId: "646748359210",
+          appId: "1:646748359210:web:a4ddf980e8a156162e1153",
+          measurementId: "G-RQNHWRFXYD"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const messagesCollection = collection(db, "messages");
+
+        // ===== Ambil semua elemen =====
+        const openFormBtn = document.getElementById('openFormBtn');
+        const form = document.getElementById('messageForm');
+        const backBtn = document.getElementById('backBtn');
+        const grid = document.getElementById('cardGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('SearchBtn');
+        let messages = [];
+
+        // Ubah teks biasa jadi aman dimasukkan ke HTML (mencegah XSS)
+        // Contoh: "<script>" akan ditampilkan sebagai teks biasa, bukan dijalankan sebagai kode
+        function escapeHTML(str) {
+          const div = document.createElement('div');
+          div.textContent = str ?? '';
+          return div.innerHTML;
+        }
+
+        // Muat semua pesan yang sudah tersimpan (shared, kelihatan semua orang)
+        async function loadMessages() {
+          grid.innerHTML = `<p class="no-result">Loading messages...</p>`;
+          try {
+            const q = query(messagesCollection, orderBy("timestamp", "asc"));
+            const snapshot = await getDocs(q);
+
+            messages = snapshot.docs.map(doc => doc.data());
+            renderCards();
+          } catch (err) {
+            console.error('Gagal memuat pesan:', err);
+            grid.innerHTML = `<p class="no-result">Gagal memuat pesan. Coba refresh halaman.</p>`;
+          }
+        }
+
+        // Tombol "Submit here!" di header -> munculkan form
+        openFormBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          form.classList.add('active');
+          form.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Tombol "Back" -> batal isi form, sembunyikan lagi tanpa submit
+        backBtn.addEventListener('click', () => {
+          form.reset();
+          form.classList.remove('active');
+        });
+
+        // Submit form -> simpan pesan secara permanen ke Firestore
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const submitButton = form.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+
+          const newMsg = {
+            to: document.getElementById('toName').value.trim(),
+            text: document.getElementById('messageText').value.trim(),
+            timestamp: Date.now()
+          };
+
+          try {
+            await addDoc(messagesCollection, newMsg);
+            messages.push(newMsg);
+            renderCards();
+            form.reset();
+            form.classList.remove('active');
+          } catch (err) {
+            console.error('Gagal menyimpan pesan:', err);
+            alert('Gagal mengirim pesan, coba lagi ya.');
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Send';
+          }
+        });
+
+        function renderCards() {
+          const keyword = searchInput.value.trim().toLowerCase();
+
+          const filtered = keyword
+            ? messages.filter(msg => (msg.to || '').toLowerCase().includes(keyword))
+            : messages;
+
+          if (filtered.length === 0 && keyword) {
+            grid.innerHTML = `<p class="no-result">No message found for "${escapeHTML(searchInput.value)}"</p>`;
+            return;
+          }
+
+          if (filtered.length === 0) {
+            grid.innerHTML = `<p class="no-result">Belum ada pesan. Jadilah yang pertama!</p>`;
+            return;
+          }
+
+          grid.innerHTML = filtered.map(msg => `
+            <div class="card">
+              <span class="to-badge">To: ${escapeHTML(msg.to || 'Seseorang')}</span>
+              <p>${escapeHTML(msg.text || '')}</p>
+            </div>
+          `).join('');
+        }
+
+        // Klik tombol Search -> filter kartu
+        searchBtn.addEventListener('click', () => {
+          renderCards();
+        });
+
+        // Bisa juga langsung Enter di kolom search
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            renderCards();
+          }
+        });
+
+        // Ketik lagi & kosongkan search -> otomatis tampil semua lagi
+        searchInput.addEventListener('input', () => {
+          if (searchInput.value.trim() === '') {
+            renderCards();
+          }
+        });
+
+        // Muat pesan begitu halaman dibuka
+        loadMessages();
+    </script>
+</body>
+</html>
